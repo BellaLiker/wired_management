@@ -1,0 +1,125 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fa;
+    color: #1f2937;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+.main-layout {
+    min-height: 100vh;
+}
+
+.app-sidebar {
+    min-height: 100vh;
+    background: #ffffff !important;
+    border-right: 1px solid #e8e8e8;
+}
+
+.sidebar-logo {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 24px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1677ff;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.sidebar-menu {
+    margin-top: 20px;
+    border-inline-end: none !important;
+}
+
+.app-header {
+    height: 64px;
+    background: #ffffff;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.app-content {
+    padding: 24px;
+    min-height: calc(100vh - 64px);
+    background: #f5f7fa;
+}
+
+.dashboard-container {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.dashboard-header h2 {
+    margin-bottom: 4px;
+}
+
+.kpi-icon {
+    font-size: 22px;
+    color: #1677ff;
+}
+
+.interface-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 4px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.interface-row:last-child {
+    border-bottom: none;
+}
+
+.loading-container {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+@media (max-width: 768px) {
+    .app-sidebar {
+        width: 180px !important;
+        min-width: 180px !important;
+        max-width: 180px !important;
+    }
+
+    .app-content {
+        padding: 14px;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .interface-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
