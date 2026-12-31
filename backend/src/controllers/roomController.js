@@ -1,5 +1,6 @@
 
 const pool = require("../config/db");
+const { syncQueues } = require("../services/queueSyncService");
 
 // ==========================================
 // 1. GET ALL ROOMS
@@ -177,6 +178,7 @@ const createRoom = async (req, res) => {
     );
 
     await connection.commit();
+    syncQueues();
 
     res.status(201).json({
       success: true,
@@ -241,6 +243,8 @@ const updateRoom = async (req, res) => {
       });
     }
 
+    syncQueues();
+
     res.status(200).json({
       success: true,
       message: "Room updated successfully",
@@ -281,6 +285,8 @@ const updateRoomStatus = async (req, res) => {
         message: "Room not found",
       });
     }
+
+    syncQueues();
 
     res.status(200).json({
       success: true,

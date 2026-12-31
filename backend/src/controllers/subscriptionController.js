@@ -1,5 +1,6 @@
 
 const pool = require("../config/db");
+const { syncQueues } = require("../services/queueSyncService");
 
 // GET ALL ACTIVE SUBSCRIPTIONS
 const getAllSubscriptions = async (req, res) => {
@@ -242,9 +243,12 @@ const assignPackageToRoom = async (req, res) => {
 
     await connection.commit();
 
+    const router = await syncQueues();
+
     res.status(201).json({
       success: true,
       message: "Room package assigned successfully",
+      routerSynced: router.success,
       data: {
         subscription_id: insertResult.insertId,
         room_id: Number(room_id),

@@ -1,5 +1,6 @@
 
 const pool = require("../config/db");
+const { syncQueues } = require("../services/queueSyncService");
 
 // GET ALL PACKAGES
 const getAllPackages = async (req, res) => {
@@ -265,6 +266,8 @@ const updatePackage = async (req, res) => {
         id,
       ]
     );
+
+    syncQueues();
 
     res.status(200).json({
       success: true,
